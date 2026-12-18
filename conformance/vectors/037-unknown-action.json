@@ -1,0 +1,49 @@
+{
+  "id": "037-unknown-action",
+  "title": "An action no profile defines makes the grant malformed",
+  "spec": "core 4.1, 6.3 step 4",
+  "config": {
+    "actions": {
+      "calendar.read": "calendar:",
+      "fs.read": "fs:",
+      "rail.purchase": "rail:",
+      "rail.search": "rail:"
+    },
+    "enforcer_id": "https://rail.example",
+    "enforcer_key": {
+      "crv": "P-256",
+      "d": "GdRToGwm_PpxuvQQTrYaJxE8ExIGilY2o11OiyGILtM",
+      "kty": "EC",
+      "x": "Fl1-SiG8ZRxY_j8DJQFfN8D9K1UQKiF30MDe_Oq2COU",
+      "y": "avY23sR-38gIGZYtqlimcqUIr_zOKb0Q3yfOY_zJCqc"
+    },
+    "max_skew": 60,
+    "special": {
+      "calendar:*": "calendar:"
+    }
+  },
+  "enroll": {
+    "wx4jULV1nI7Y5wVq6RCdQ001UCpPGycB67nPql20btw": {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "YL9P3KjFVnQluZzjrtOBrrlSOWbWVIO0_hGoo6uGG8o",
+        "y": "fX1uQ4Z5S0oFFPZQ_FWYfFXPd8kMTBA1ZE2wZRHOUiM"
+      },
+      "patterns": [
+        "rail:tickets"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "activate",
+      "now": 1797638500,
+      "grant": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJ0eXAiOiJlcnJhbmRyeS1ncmFudCtqd3MifQ.eyJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImV4cCI6MTc5NzY2NzIwMCwiaWF0IjoxNzk3NjM4NDAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3IiwianRpIjoiZ18wMDAwMDAwMDAwMDAwMDAxIiwibmJmIjoxNzk3NjM4NDAwLCJwZXJtaXNzaW9ucyI6W3siYWN0aW9ucyI6WyJyYWlsLnJlZnVuZF9hbGwiXSwiaWQiOiJ4IiwicmVzb3VyY2UiOiJyYWlsOnRpY2tldHMifV0sInN1YiI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJzdWJfandrIjp7ImNydiI6IlAtMjU2Iiwia3R5IjoiRUMiLCJ4Ijoic3pMRVIxSUllTk1jdTc1LWJyLUtmTGZqaXVLUEhFV2tsM3lCaW5sR0NtayIsInkiOiJiLVVMVExZdDdGNW5DUGRucFktdDhhUk1ubGNZSHNqUXQ3dUc1NURJdTFvIn0sInZlciI6IjAuMSJ9.Eq7LIiEAZUNiFh7tJ7jNpqVZ3AV0kBiXEhu5rptSAM5KEYDzcAGvA9U0JM0bnHB8pf9_xfnmaxYu_qMgnd_nOg",
+      "expect": {
+        "decision": "deny",
+        "reason": "malformed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Errandry architecture: the owner signs a grant, the agent signs each invocation, the enforcer decides and signs a receipt. Below, the core is the fixed floor and bindings and profiles are the open ceiling.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6e7681"/>
+    </marker>
+  </defs>
+  <rect width="980" height="560" rx="14" fill="#0d1117"/>
+
+  <!-- roles -->
+  <g font-size="15">
+    <rect x="40" y="52" width="170" height="104" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+    <text x="125" y="86" text-anchor="middle" font-weight="700" fill="#f0f6fc">Owner</text>
+    <text x="125" y="110" text-anchor="middle" font-size="13" fill="#9198a1">you, or your organization</text>
+    <text x="125" y="134" text-anchor="middle" font-size="13" fill="#58a6ff">holds the owner key</text>
+
+    <rect x="300" y="52" width="170" height="104" rx="12" fill="#161b22" stroke="#bc8cff" stroke-width="2"/>
+    <text x="385" y="86" text-anchor="middle" font-weight="700" fill="#f0f6fc">Agent</text>
+    <text x="385" y="110" text-anchor="middle" font-size="13" fill="#9198a1">any model, any vendor</text>
+    <text x="385" y="134" text-anchor="middle" font-size="13" fill="#bc8cff">holds an agent key</text>
+
+    <rect x="560" y="52" width="170" height="104" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+    <text x="645" y="86" text-anchor="middle" font-weight="700" fill="#f0f6fc">Enforcer</text>
+    <text x="645" y="110" text-anchor="middle" font-size="13" fill="#9198a1">in front of the resource</text>
+    <text x="645" y="134" text-anchor="middle" font-size="13" fill="#3fb950">decides every operation</text>
+
+    <rect x="820" y="52" width="120" height="104" rx="12" fill="#161b22" stroke="#6e7681" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="880" y="86" text-anchor="middle" font-weight="700" fill="#f0f6fc">Resource</text>
+    <text x="880" y="110" text-anchor="middle" font-size="13" fill="#9198a1">files, calendar,</text>
+    <text x="880" y="128" text-anchor="middle" font-size="13" fill="#9198a1">accounts, shops</text>
+  </g>
+
+  <!-- arrows between roles -->
+  <g stroke="#6e7681" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <path d="M210 104 H298"/>
+    <path d="M470 104 H558"/>
+    <path d="M730 104 H818"/>
+    <path d="M645 156 V196 H125 V158"/>
+  </g>
+  <g font-size="12.5" fill="#f0f6fc">
+    <text x="254" y="94" text-anchor="middle" font-weight="600" fill="#58a6ff">Grant</text>
+    <text x="514" y="94" text-anchor="middle" font-weight="600" fill="#bc8cff">Invocation</text>
+    <text x="774" y="94" text-anchor="middle" fill="#9198a1">runs it</text>
+    <text x="386" y="216" text-anchor="middle" font-weight="600" fill="#3fb950">Receipt: what was decided, what happened, signed and chained</text>
+  </g>
+
+  <!-- the three questions -->
+  <g font-size="13" fill="#9198a1">
+    <text x="125" y="38" text-anchor="middle">what was entrusted?</text>
+    <text x="385" y="38" text-anchor="middle">who is asking?</text>
+    <text x="645" y="38" text-anchor="middle">may this run, now?</text>
+  </g>
+
+  <!-- ceiling -->
+  <text x="40" y="262" font-size="13" fill="#9198a1"><tspan font-weight="700" letter-spacing="1.5">THE CEILING</tspan><tspan dx="10">open: add a binding or a profile without touching the core</tspan></text>
+  <g font-size="13.5">
+    <g>
+      <rect x="40" y="276" width="212" height="92" rx="10" fill="#161b22" stroke="#6e7681"/>
+      <text x="56" y="302" font-weight="700" fill="#f0f6fc">Local binding</text>
+      <text x="56" y="324" fill="#9198a1">MCP server and hooks for</text>
+      <text x="56" y="342" fill="#9198a1">Claude Code, Codex, Gemini,</text>
+      <text x="56" y="360" fill="#9198a1">Hermes: files, calendar</text>
+    </g>
+    <g>
+      <rect x="268" y="276" width="212" height="92" rx="10" fill="#161b22" stroke="#6e7681"/>
+      <text x="284" y="302" font-weight="700" fill="#f0f6fc">HTTP binding</text>
+      <text x="284" y="324" fill="#9198a1">an agent acts in your account</text>
+      <text x="284" y="342" fill="#9198a1">with a signed request,</text>
+      <text x="284" y="360" fill="#9198a1">never your password</text>
+    </g>
+    <g>
+      <rect x="496" y="276" width="212" height="92" rx="10" fill="#161b22" stroke="#6e7681"/>
+      <text x="512" y="302" font-weight="700" fill="#f0f6fc">Operation profiles</text>
+      <text x="512" y="324" fill="#9198a1">what an action means at one</text>
+      <text x="512" y="342" fill="#9198a1">resource: its facts, its</text>
+      <text x="512" y="360" fill="#9198a1">effects, what it costs</text>
+    </g>
+    <g>
+      <rect x="724" y="276" width="216" height="92" rx="10" fill="#161b22" stroke="#6e7681" stroke-dasharray="5 4"/>
+      <text x="740" y="302" font-weight="700" fill="#f0f6fc">Sponsor profile</text>
+      <text x="740" y="324" fill="#9198a1">experimental: someone</text>
+      <text x="740" y="342" fill="#9198a1">answerable stands behind the</text>
+      <text x="740" y="360" fill="#9198a1">agent, without a name</text>
+    </g>
+  </g>
+
+  <!-- floor -->
+  <text x="40" y="410" font-size="13" fill="#9198a1"><tspan font-weight="700" letter-spacing="1.5">THE FLOOR</tspan><tspan dx="10">fixed: every implementation gives the same answer</tspan></text>
+  <rect x="40" y="424" width="900" height="104" rx="12" fill="#12261a" stroke="#3fb950" stroke-width="2"/>
+  <g font-size="14" fill="#f0f6fc">
+    <text x="64" y="456" font-weight="700" font-size="16">Errandry Core</text>
+    <text x="64" y="482" fill="#9198a1">5 signed objects · 1 decision algorithm in 12 ordered steps · deny by default · no model in the decision</text>
+    <text x="64" y="506" fill="#9198a1">limits that hold under concurrency · revocation on the next request · 110 test vectors · 2 independent implementations</text>
+  </g>
+</svg>

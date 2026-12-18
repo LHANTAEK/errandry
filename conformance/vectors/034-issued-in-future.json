@@ -1,0 +1,49 @@
+{
+  "id": "034-issued-in-future",
+  "title": "A grant issued in the future is refused",
+  "spec": "core 6.3 step 3",
+  "config": {
+    "actions": {
+      "calendar.read": "calendar:",
+      "fs.read": "fs:",
+      "rail.purchase": "rail:",
+      "rail.search": "rail:"
+    },
+    "enforcer_id": "https://rail.example",
+    "enforcer_key": {
+      "crv": "P-256",
+      "d": "GdRToGwm_PpxuvQQTrYaJxE8ExIGilY2o11OiyGILtM",
+      "kty": "EC",
+      "x": "Fl1-SiG8ZRxY_j8DJQFfN8D9K1UQKiF30MDe_Oq2COU",
+      "y": "avY23sR-38gIGZYtqlimcqUIr_zOKb0Q3yfOY_zJCqc"
+    },
+    "max_skew": 60,
+    "special": {
+      "calendar:*": "calendar:"
+    }
+  },
+  "enroll": {
+    "wx4jULV1nI7Y5wVq6RCdQ001UCpPGycB67nPql20btw": {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "YL9P3KjFVnQluZzjrtOBrrlSOWbWVIO0_hGoo6uGG8o",
+        "y": "fX1uQ4Z5S0oFFPZQ_FWYfFXPd8kMTBA1ZE2wZRHOUiM"
+      },
+      "patterns": [
+        "rail:tickets"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "activate",
+      "now": 1797638390,
+      "grant": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJ0eXAiOiJlcnJhbmRyeS1ncmFudCtqd3MifQ.eyJhbGxvd2FuY2VzIjpbeyJpZCI6InRpY2tldHMiLCJsaW1pdCI6MSwidW5pdCI6ImNvdW50In0seyJpZCI6InNwZW5kIiwibGltaXQiOjQ5OTk5LCJwZXJfb3AiOjQ5OTk5LCJ1bml0Ijoia3J3In1dLCJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImV4cCI6MTc5NzY2NzIwMCwiaWF0IjoxNzk3NjM4NDAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3IiwianRpIjoiZ18wMDAwMDAwMDAwMDAwMDAxIiwibmJmIjoxNzk3NjM4NDAwLCJwZXJtaXNzaW9ucyI6W3siYWN0aW9ucyI6WyJyYWlsLnNlYXJjaCJdLCJpZCI6InNlYXJjaCIsInJlc291cmNlIjoicmFpbDp0aWNrZXRzIn0seyJhY3Rpb25zIjpbInJhaWwucHVyY2hhc2UiXSwiYWxsb3dhbmNlcyI6WyJ0aWNrZXRzIiwic3BlbmQiXSwiY29uc3RyYWludHMiOnsiZGVwYXJ0dXJlX2RhdGUiOnsib3AiOiJlcSIsInZhbHVlIjoiMjAyNi0xMi0xOSJ9LCJzZWF0cyI6eyJvcCI6Im1heCIsInZhbHVlIjoxfSwidG90YWxfa3J3Ijp7Im9wIjoibWF4IiwidmFsdWUiOjQ5OTk5fSwidHJhaW5fdHlwZSI6eyJvcCI6ImluIiwidmFsdWUiOlsiS1RYIl19fSwiaWQiOiJidXkiLCJyZXNvdXJjZSI6InJhaWw6dGlja2V0cyJ9XSwic3ViIjoiZXFpUU9lUzVPdUVLdmNQSUgzVXY5NFpfM2NJNjZRT1pqaW85M3EyeGY2TSIsInN1Yl9qd2siOnsiY3J2IjoiUC0yNTYiLCJrdHkiOiJFQyIsIngiOiJzekxFUjFJSWVOTWN1NzUtYnItS2ZMZmppdUtQSEVXa2wzeUJpbmxHQ21rIiwieSI6ImItVUxUTFl0N0Y1bkNQZG5wWS10OGFSTW5sY1lIc2pRdDd1RzU1REl1MW8ifSwidmVyIjoiMC4xIn0.VQmuEkL6XdiWn4OWAADuGYzopco9ucqYI4dwH0KEnFB7OLJFy2UJLBG7SZMTXTO4ec2Gj11A3PRdqAOzAxMnOA",
+      "expect": {
+        "decision": "deny",
+        "reason": "not_yet_valid"
+      }
+    }
+  ]
+}

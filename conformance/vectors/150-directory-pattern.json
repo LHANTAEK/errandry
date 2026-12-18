@@ -1,0 +1,131 @@
+{
+  "id": "150-directory-pattern",
+  "title": "A directory pattern covers what is under it and not a sibling with the same prefix",
+  "spec": "core 4.2",
+  "config": {
+    "actions": {
+      "calendar.read": "calendar:",
+      "fs.read": "fs:",
+      "rail.purchase": "rail:",
+      "rail.search": "rail:"
+    },
+    "enforcer_id": "https://rail.example",
+    "enforcer_key": {
+      "crv": "P-256",
+      "d": "GdRToGwm_PpxuvQQTrYaJxE8ExIGilY2o11OiyGILtM",
+      "kty": "EC",
+      "x": "Fl1-SiG8ZRxY_j8DJQFfN8D9K1UQKiF30MDe_Oq2COU",
+      "y": "avY23sR-38gIGZYtqlimcqUIr_zOKb0Q3yfOY_zJCqc"
+    },
+    "max_skew": 60,
+    "special": {
+      "calendar:*": "calendar:"
+    }
+  },
+  "enroll": {
+    "wx4jULV1nI7Y5wVq6RCdQ001UCpPGycB67nPql20btw": {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "YL9P3KjFVnQluZzjrtOBrrlSOWbWVIO0_hGoo6uGG8o",
+        "y": "fX1uQ4Z5S0oFFPZQ_FWYfFXPd8kMTBA1ZE2wZRHOUiM"
+      },
+      "patterns": [
+        "fs:/Users/me/*"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "activate",
+      "now": 1797638500,
+      "grant": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJ0eXAiOiJlcnJhbmRyeS1ncmFudCtqd3MifQ.eyJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImV4cCI6MTc5NzY2NzIwMCwiaWF0IjoxNzk3NjM4NDAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3IiwianRpIjoiZ18wMDAwMDAwMDAwMDAwMDAxIiwibmJmIjoxNzk3NjM4NDAwLCJwZXJtaXNzaW9ucyI6W3siYWN0aW9ucyI6WyJmcy5yZWFkIl0sImlkIjoiZmlsZXMiLCJyZXNvdXJjZSI6ImZzOi9Vc2Vycy9tZS9ub3Rlcy8qIn1dLCJzdWIiOiJlcWlRT2VTNU91RUt2Y1BJSDNVdjk0Wl8zY0k2NlFPWmppbzkzcTJ4ZjZNIiwic3ViX2p3ayI6eyJjcnYiOiJQLTI1NiIsImt0eSI6IkVDIiwieCI6InN6TEVSMUlJZU5NY3U3NS1ici1LZkxmaml1S1BIRVdrbDN5QmlubEdDbWsiLCJ5IjoiYi1VTFRMWXQ3RjVuQ1BkbnBZLXQ4YVJNbmxjWUhzalF0N3VHNTVESXUxbyJ9LCJ2ZXIiOiIwLjEifQ.KmlddeTn6193GHHZHPDysYD79PAAy0Lu64GthtXzATWz131nho3dotHD7JFpxYzxnRWcVhf4x28M_hcwTfXfew",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJmcy5yZWFkIiwiYXJncyI6eyJwYXRoIjoiL1VzZXJzL21lL25vdGVzL2EubWQifSwiYXVkIjoiaHR0cHM6Ly9yYWlsLmV4YW1wbGUiLCJjaGFubmVsIjp7ImtpbmQiOiJ0ZXN0In0sImdyYW50IjoiSGNGeUQ5ZmR1RHRCQllNRldTVzZfWHBoQk9KNGwwLUY2NV9GbDBqVDllUSIsImlhdCI6MTc5NzYzODUwMCwiaXNzIjoid3g0alVMVjFuSTdZNXdWcTZSQ2RRMDAxVUNwUEd5Y0I2N25QcWwyMGJ0dyIsIm9wX2lkIjoib3BfMDAwMDAwMDAwMDAwMDAxIiwicmVzb3VyY2UiOiJmczovVXNlcnMvbWUvbm90ZXMvYS5tZCIsInZlciI6IjAuMSJ9.QpIygHp7WLYetTxxolRn3BHDQkrDGC9b8e1NZNUzGLVht0siajNDsDYFnKNsRKlSWvEwZBKlg5ZBea4Jp4IyAg",
+      "channel_ok": true,
+      "operation": {
+        "resource": "fs:/Users/me/notes/a.md",
+        "facts": {
+          "ext": "md",
+          "hidden": "no",
+          "path": "/Users/me/notes/a.md",
+          "size": 0
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "outcome": "done",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok",
+        "status": "done",
+        "selected": "files"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJmcy5yZWFkIiwiYXJncyI6eyJwYXRoIjoiL1VzZXJzL21lL25vdGVzLXByaXZhdGUvYS5tZCJ9LCJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImNoYW5uZWwiOnsia2luZCI6InRlc3QifSwiZ3JhbnQiOiJIY0Z5RDlmZHVEdEJCWU1GV1NXNl9YcGhCT0o0bDAtRjY1X0ZsMGpUOWVRIiwiaWF0IjoxNzk3NjM4NTAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3Iiwib3BfaWQiOiJvcF8wMDAwMDAwMDAwMDAwMDIiLCJyZXNvdXJjZSI6ImZzOi9Vc2Vycy9tZS9ub3Rlcy1wcml2YXRlL2EubWQiLCJ2ZXIiOiIwLjEifQ.B-Mg3g4taRAJYxJJILBLWYTa5a9M0en96QFRRHceNwKbmbMwUT_l3ybQuGCbqHDH6AMJYlmwAhA8svyEXZ5k2w",
+      "channel_ok": true,
+      "operation": {
+        "resource": "fs:/Users/me/notes-private/a.md",
+        "facts": {
+          "ext": "md",
+          "hidden": "no",
+          "path": "/Users/me/notes-private/a.md",
+          "size": 0
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "expect": {
+        "decision": "deny",
+        "reason": "no_permission",
+        "status": "none"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJmcy5yZWFkIiwiYXJncyI6eyJwYXRoIjoiL1VzZXJzL21lL25vdGVzIn0sImF1ZCI6Imh0dHBzOi8vcmFpbC5leGFtcGxlIiwiY2hhbm5lbCI6eyJraW5kIjoidGVzdCJ9LCJncmFudCI6IkhjRnlEOWZkdUR0QkJZTUZXU1c2X1hwaEJPSjRsMC1GNjVfRmwwalQ5ZVEiLCJpYXQiOjE3OTc2Mzg1MDAsImlzcyI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJvcF9pZCI6Im9wXzAwMDAwMDAwMDAwMDAwMyIsInJlc291cmNlIjoiZnM6L1VzZXJzL21lL25vdGVzIiwidmVyIjoiMC4xIn0.2XNnwg0oixxSgfgjSQZPLwnbYK1Eiv70eC8P2xboPxSlhUW_XKjbAk_rpqH_nYj1edz75oh5zo16cOyGMVF0zg",
+      "channel_ok": true,
+      "operation": {
+        "resource": "fs:/Users/me/notes",
+        "facts": {
+          "ext": "md",
+          "hidden": "no",
+          "path": "/Users/me/notes",
+          "size": 0
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "outcome": "done",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok",
+        "status": "done",
+        "selected": "files"
+      }
+    }
+  ]
+}

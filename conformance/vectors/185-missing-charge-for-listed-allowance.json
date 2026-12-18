@@ -1,0 +1,80 @@
+{
+  "id": "185-missing-charge-for-listed-allowance",
+  "title": "An operation that does not charge a unit its permission lists is refused",
+  "spec": "core 5.2",
+  "config": {
+    "actions": {
+      "calendar.read": "calendar:",
+      "fs.read": "fs:",
+      "rail.purchase": "rail:",
+      "rail.search": "rail:"
+    },
+    "enforcer_id": "https://rail.example",
+    "enforcer_key": {
+      "crv": "P-256",
+      "d": "GdRToGwm_PpxuvQQTrYaJxE8ExIGilY2o11OiyGILtM",
+      "kty": "EC",
+      "x": "Fl1-SiG8ZRxY_j8DJQFfN8D9K1UQKiF30MDe_Oq2COU",
+      "y": "avY23sR-38gIGZYtqlimcqUIr_zOKb0Q3yfOY_zJCqc"
+    },
+    "max_skew": 60,
+    "special": {
+      "calendar:*": "calendar:"
+    }
+  },
+  "enroll": {
+    "wx4jULV1nI7Y5wVq6RCdQ001UCpPGycB67nPql20btw": {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "YL9P3KjFVnQluZzjrtOBrrlSOWbWVIO0_hGoo6uGG8o",
+        "y": "fX1uQ4Z5S0oFFPZQ_FWYfFXPd8kMTBA1ZE2wZRHOUiM"
+      },
+      "patterns": [
+        "rail:tickets"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "activate",
+      "now": 1797638500,
+      "grant": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJ0eXAiOiJlcnJhbmRyeS1ncmFudCtqd3MifQ.eyJhbGxvd2FuY2VzIjpbeyJpZCI6InRpY2tldHMiLCJsaW1pdCI6MSwidW5pdCI6ImNvdW50In0seyJpZCI6InNwZW5kIiwibGltaXQiOjQ5OTk5LCJwZXJfb3AiOjQ5OTk5LCJ1bml0Ijoia3J3In1dLCJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImV4cCI6MTc5NzY2NzIwMCwiaWF0IjoxNzk3NjM4NDAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3IiwianRpIjoiZ18wMDAwMDAwMDAwMDAwMDAxIiwibmJmIjoxNzk3NjM4NDAwLCJwZXJtaXNzaW9ucyI6W3siYWN0aW9ucyI6WyJyYWlsLnNlYXJjaCJdLCJpZCI6InNlYXJjaCIsInJlc291cmNlIjoicmFpbDp0aWNrZXRzIn0seyJhY3Rpb25zIjpbInJhaWwucHVyY2hhc2UiXSwiYWxsb3dhbmNlcyI6WyJ0aWNrZXRzIiwic3BlbmQiXSwiY29uc3RyYWludHMiOnsiZGVwYXJ0dXJlX2RhdGUiOnsib3AiOiJlcSIsInZhbHVlIjoiMjAyNi0xMi0xOSJ9LCJzZWF0cyI6eyJvcCI6Im1heCIsInZhbHVlIjoxfSwidG90YWxfa3J3Ijp7Im9wIjoibWF4IiwidmFsdWUiOjQ5OTk5fSwidHJhaW5fdHlwZSI6eyJvcCI6ImluIiwidmFsdWUiOlsiS1RYIl19fSwiaWQiOiJidXkiLCJyZXNvdXJjZSI6InJhaWw6dGlja2V0cyJ9XSwic3ViIjoiZXFpUU9lUzVPdUVLdmNQSUgzVXY5NFpfM2NJNjZRT1pqaW85M3EyeGY2TSIsInN1Yl9qd2siOnsiY3J2IjoiUC0yNTYiLCJrdHkiOiJFQyIsIngiOiJzekxFUjFJSWVOTWN1NzUtYnItS2ZMZmppdUtQSEVXa2wzeUJpbmxHQ21rIiwieSI6ImItVUxUTFl0N0Y1bkNQZG5wWS10OGFSTW5sY1lIc2pRdDd1RzU1REl1MW8ifSwidmVyIjoiMC4xIn0.VQmuEkL6XdiWn4OWAADuGYzopco9ucqYI4dwH0KEnFB7OLJFy2UJLBG7SZMTXTO4ec2Gj11A3PRdqAOzAxMnOA",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJyYWlsLnB1cmNoYXNlIiwiYXJncyI6eyJvZmZlcl9pZCI6Im9mXzgxYzIiLCJzZWF0cyI6MX0sImF1ZCI6Imh0dHBzOi8vcmFpbC5leGFtcGxlIiwiY2hhbm5lbCI6eyJraW5kIjoidGVzdCJ9LCJncmFudCI6InZRc3dVc3BHVTFMMFZpRkMxMGw1ckxxUG8tMzNMY2hlVVRvR2o4TjgyS0UiLCJpYXQiOjE3OTc2Mzg1MDAsImlzcyI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJvcF9pZCI6Im9wXzAwMDAwMDAwMDAwMDAwMSIsInJlc291cmNlIjoicmFpbDp0aWNrZXRzIiwidmVyIjoiMC4xIn0.jVWlw2jN-RGJGgOeTn2S_wMmCTdEciLQtIPl2b-NAZk5INiWAlkO5KP8mAutSCcJ9pZFd8eHiS05yBeSkvKC6w",
+      "channel_ok": true,
+      "operation": {
+        "resource": "rail:tickets",
+        "facts": {
+          "departure_date": "2026-12-19",
+          "from": "SEOUL",
+          "refundable": "yes",
+          "seats": 1,
+          "to": "BUSAN",
+          "total_krw": 48000,
+          "train_type": "KTX"
+        },
+        "effects": [
+          "spend",
+          "irreversible"
+        ],
+        "charges": {
+          "count": 1
+        },
+        "money_unit": "krw"
+      },
+      "expect": {
+        "decision": "deny",
+        "reason": "malformed",
+        "status": "none"
+      }
+    }
+  ]
+}

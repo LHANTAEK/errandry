@@ -1,0 +1,4 @@
+/errandry
+/dist/
+*.tmp
+.DS_Store

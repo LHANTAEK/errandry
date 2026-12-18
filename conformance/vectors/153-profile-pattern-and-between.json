@@ -1,0 +1,101 @@
+{
+  "id": "153-profile-pattern-and-between",
+  "title": "A profile pattern covers its names; between is inclusive at both ends",
+  "spec": "core 4.2, 4.3",
+  "config": {
+    "actions": {
+      "calendar.read": "calendar:",
+      "fs.read": "fs:",
+      "rail.purchase": "rail:",
+      "rail.search": "rail:"
+    },
+    "enforcer_id": "https://rail.example",
+    "enforcer_key": {
+      "crv": "P-256",
+      "d": "GdRToGwm_PpxuvQQTrYaJxE8ExIGilY2o11OiyGILtM",
+      "kty": "EC",
+      "x": "Fl1-SiG8ZRxY_j8DJQFfN8D9K1UQKiF30MDe_Oq2COU",
+      "y": "avY23sR-38gIGZYtqlimcqUIr_zOKb0Q3yfOY_zJCqc"
+    },
+    "max_skew": 60,
+    "special": {
+      "calendar:*": "calendar:"
+    }
+  },
+  "enroll": {
+    "wx4jULV1nI7Y5wVq6RCdQ001UCpPGycB67nPql20btw": {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "YL9P3KjFVnQluZzjrtOBrrlSOWbWVIO0_hGoo6uGG8o",
+        "y": "fX1uQ4Z5S0oFFPZQ_FWYfFXPd8kMTBA1ZE2wZRHOUiM"
+      },
+      "patterns": [
+        "calendar:*"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "activate",
+      "now": 1797638500,
+      "grant": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJ0eXAiOiJlcnJhbmRyeS1ncmFudCtqd3MifQ.eyJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImV4cCI6MTc5NzY2NzIwMCwiaWF0IjoxNzk3NjM4NDAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3IiwianRpIjoiZ18wMDAwMDAwMDAwMDAwMDAxIiwibmJmIjoxNzk3NjM4NDAwLCJwZXJtaXNzaW9ucyI6W3siYWN0aW9ucyI6WyJjYWxlbmRhci5yZWFkIl0sImNvbnN0cmFpbnRzIjp7ImRheXNfZnJvbV90b2RheSI6eyJvcCI6ImJldHdlZW4iLCJ2YWx1ZSI6WzAsNl19fSwiaWQiOiJjYWwiLCJyZXNvdXJjZSI6ImNhbGVuZGFyOioifV0sInN1YiI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJzdWJfandrIjp7ImNydiI6IlAtMjU2Iiwia3R5IjoiRUMiLCJ4Ijoic3pMRVIxSUllTk1jdTc1LWJyLUtmTGZqaXVLUEhFV2tsM3lCaW5sR0NtayIsInkiOiJiLVVMVExZdDdGNW5DUGRucFktdDhhUk1ubGNZSHNqUXQ3dUc1NURJdTFvIn0sInZlciI6IjAuMSJ9.pWb3xo1oDFRY4PKmc_hw4qZ1WWwHPuyciwMrvIK8XoUjuX_6g5IcX76jeSuIZDlYgVr8BH-AE1LmCHnBIRr0mg",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJjYWxlbmRhci5yZWFkIiwiYXJncyI6eyJjYWxlbmRhciI6IldvcmsiLCJkYXRlIjoiMjAyNi0xMi0xOSJ9LCJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImNoYW5uZWwiOnsia2luZCI6InRlc3QifSwiZ3JhbnQiOiJMUTlsdy10Y2hzWWdGcFRJRHBMbWt6dUk1cW9ORGRCRVRmRm1HSjlQMkpZIiwiaWF0IjoxNzk3NjM4NTAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3Iiwib3BfaWQiOiJvcF8wMDAwMDAwMDAwMDAwMDEiLCJyZXNvdXJjZSI6ImNhbGVuZGFyOldvcmsiLCJ2ZXIiOiIwLjEifQ.kVP0bcD79Z8rdqJ0jZYdpp9mq9H-FtEJw8QsJq1wVDD-fLG4n5HjPg51RgGrg7QIauaesTUg2rtbh6SYBxl36A",
+      "channel_ok": true,
+      "operation": {
+        "resource": "calendar:Work",
+        "facts": {
+          "calendar": "Work",
+          "date": "2026-12-19",
+          "days_from_today": 6
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "outcome": "done",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok",
+        "status": "done",
+        "selected": "cal"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJjYWxlbmRhci5yZWFkIiwiYXJncyI6eyJjYWxlbmRhciI6IldvcmsiLCJkYXRlIjoiMjAyNi0xMi0xOSJ9LCJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImNoYW5uZWwiOnsia2luZCI6InRlc3QifSwiZ3JhbnQiOiJMUTlsdy10Y2hzWWdGcFRJRHBMbWt6dUk1cW9ORGRCRVRmRm1HSjlQMkpZIiwiaWF0IjoxNzk3NjM4NTAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3Iiwib3BfaWQiOiJvcF8wMDAwMDAwMDAwMDAwMDIiLCJyZXNvdXJjZSI6ImNhbGVuZGFyOldvcmsiLCJ2ZXIiOiIwLjEifQ.ZjQcLj_nbz0oV61daXZLWbTLK25vcmiiJdtKm125ze-LGKhOQymEzbfj9av4WXw-DUCGDJqDfa9hnsHrwi0YaQ",
+      "channel_ok": true,
+      "operation": {
+        "resource": "calendar:Work",
+        "facts": {
+          "calendar": "Work",
+          "date": "2026-12-19",
+          "days_from_today": 7
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "expect": {
+        "decision": "deny",
+        "reason": "constraint_failed",
+        "status": "none"
+      }
+    }
+  ]
+}

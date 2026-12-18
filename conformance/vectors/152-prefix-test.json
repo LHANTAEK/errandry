@@ -1,0 +1,103 @@
+{
+  "id": "152-prefix-test",
+  "title": "The prefix test respects component boundaries",
+  "spec": "core 4.3",
+  "config": {
+    "actions": {
+      "calendar.read": "calendar:",
+      "fs.read": "fs:",
+      "rail.purchase": "rail:",
+      "rail.search": "rail:"
+    },
+    "enforcer_id": "https://rail.example",
+    "enforcer_key": {
+      "crv": "P-256",
+      "d": "GdRToGwm_PpxuvQQTrYaJxE8ExIGilY2o11OiyGILtM",
+      "kty": "EC",
+      "x": "Fl1-SiG8ZRxY_j8DJQFfN8D9K1UQKiF30MDe_Oq2COU",
+      "y": "avY23sR-38gIGZYtqlimcqUIr_zOKb0Q3yfOY_zJCqc"
+    },
+    "max_skew": 60,
+    "special": {
+      "calendar:*": "calendar:"
+    }
+  },
+  "enroll": {
+    "wx4jULV1nI7Y5wVq6RCdQ001UCpPGycB67nPql20btw": {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "YL9P3KjFVnQluZzjrtOBrrlSOWbWVIO0_hGoo6uGG8o",
+        "y": "fX1uQ4Z5S0oFFPZQ_FWYfFXPd8kMTBA1ZE2wZRHOUiM"
+      },
+      "patterns": [
+        "fs:/Users/me/*"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "activate",
+      "now": 1797638500,
+      "grant": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJ0eXAiOiJlcnJhbmRyeS1ncmFudCtqd3MifQ.eyJhdWQiOiJodHRwczovL3JhaWwuZXhhbXBsZSIsImV4cCI6MTc5NzY2NzIwMCwiaWF0IjoxNzk3NjM4NDAwLCJpc3MiOiJ3eDRqVUxWMW5JN1k1d1ZxNlJDZFEwMDFVQ3BQR3ljQjY3blBxbDIwYnR3IiwianRpIjoiZ18wMDAwMDAwMDAwMDAwMDAxIiwibmJmIjoxNzk3NjM4NDAwLCJwZXJtaXNzaW9ucyI6W3siYWN0aW9ucyI6WyJmcy5yZWFkIl0sImNvbnN0cmFpbnRzIjp7ImV4dCI6eyJvcCI6ImluIiwidmFsdWUiOlsibWQiLCJ0eHQiXX0sInBhdGgiOnsib3AiOiJwcmVmaXgiLCJ2YWx1ZSI6Ii9Vc2Vycy9tZS9ub3Rlcy8ifX0sImlkIjoiZmlsZXMiLCJyZXNvdXJjZSI6ImZzOi9Vc2Vycy9tZS8qIn1dLCJzdWIiOiJlcWlRT2VTNU91RUt2Y1BJSDNVdjk0Wl8zY0k2NlFPWmppbzkzcTJ4ZjZNIiwic3ViX2p3ayI6eyJjcnYiOiJQLTI1NiIsImt0eSI6IkVDIiwieCI6InN6TEVSMUlJZU5NY3U3NS1ici1LZkxmaml1S1BIRVdrbDN5QmlubEdDbWsiLCJ5IjoiYi1VTFRMWXQ3RjVuQ1BkbnBZLXQ4YVJNbmxjWUhzalF0N3VHNTVESXUxbyJ9LCJ2ZXIiOiIwLjEifQ.2DmfzcTcTfBOs-pa1zDIsqdbqJ6Ak39MU6BYAKUVBFpw-MzlsBkGLdwvXDyJaBhqL7Ae1JKWwrdBmk6w6Y4l8w",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJmcy5yZWFkIiwiYXJncyI6eyJwYXRoIjoiL1VzZXJzL21lL25vdGVzL2EubWQifSwiYXVkIjoiaHR0cHM6Ly9yYWlsLmV4YW1wbGUiLCJjaGFubmVsIjp7ImtpbmQiOiJ0ZXN0In0sImdyYW50IjoiZllqbDF3Y1FvVjJTN3B4MkEzWmhWT3FoSlVtbUhxYVFmOVVHNGhfckZzYyIsImlhdCI6MTc5NzYzODUwMCwiaXNzIjoid3g0alVMVjFuSTdZNXdWcTZSQ2RRMDAxVUNwUEd5Y0I2N25QcWwyMGJ0dyIsIm9wX2lkIjoib3BfMDAwMDAwMDAwMDAwMDAxIiwicmVzb3VyY2UiOiJmczovVXNlcnMvbWUvbm90ZXMvYS5tZCIsInZlciI6IjAuMSJ9.5LcXmr5jAm-zP5gu-dtNtatOfuU3O-4VaVtFZozEC6giU6c9y7ujyZt7ayGy35-uuOs0vYxjuDGznEp4sFHmlA",
+      "channel_ok": true,
+      "operation": {
+        "resource": "fs:/Users/me/notes/a.md",
+        "facts": {
+          "ext": "md",
+          "hidden": "no",
+          "path": "/Users/me/notes/a.md",
+          "size": 0
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "outcome": "done",
+      "expect": {
+        "decision": "allow",
+        "reason": "ok",
+        "status": "done",
+        "selected": "files"
+      }
+    },
+    {
+      "kind": "invoke",
+      "now": 1797638500,
+      "invocation": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImVxaVFPZVM1T3VFS3ZjUElIM1V2OTRaXzNjSTY2UU9aamlvOTNxMnhmNk0iLCJ0eXAiOiJlcnJhbmRyeS1pbnZvY2F0aW9uK2p3cyJ9.eyJhY3Rpb24iOiJmcy5yZWFkIiwiYXJncyI6eyJwYXRoIjoiL1VzZXJzL21lL25vdGVzeC9hLm1kIn0sImF1ZCI6Imh0dHBzOi8vcmFpbC5leGFtcGxlIiwiY2hhbm5lbCI6eyJraW5kIjoidGVzdCJ9LCJncmFudCI6ImZZamwxd2NRb1YyUzdweDJBM1poVk9xaEpVbW1IcWFRZjlVRzRoX3JGc2MiLCJpYXQiOjE3OTc2Mzg1MDAsImlzcyI6Ind4NGpVTFYxbkk3WTV3VnE2UkNkUTAwMVVDcFBHeWNCNjduUHFsMjBidHciLCJvcF9pZCI6Im9wXzAwMDAwMDAwMDAwMDAwMiIsInJlc291cmNlIjoiZnM6L1VzZXJzL21lL25vdGVzeC9hLm1kIiwidmVyIjoiMC4xIn0.RDSm_CzhlyuZjPjf6TbdgwhF8OWUzUpDuyW1iaOMSTcD5BAe1SKFyK6vdLIe2HrrvlnmMI1aGL4DTyQIDIulFw",
+      "channel_ok": true,
+      "operation": {
+        "resource": "fs:/Users/me/notesx/a.md",
+        "facts": {
+          "ext": "md",
+          "hidden": "no",
+          "path": "/Users/me/notesx/a.md",
+          "size": 0
+        },
+        "effects": [
+          "read"
+        ],
+        "charges": {
+          "count": 1
+        }
+      },
+      "expect": {
+        "decision": "deny",
+        "reason": "constraint_failed",
+        "status": "none"
+      }
+    }
+  ]
+}
